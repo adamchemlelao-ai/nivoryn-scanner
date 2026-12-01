@@ -1,0 +1,56 @@
+name: "Nivoryn AI Agent Security Scan"
+description: "Scan AI agent configurations (Claude Code, Claude Desktop, MCP, n8n) for risky permissions and fail the build above a chosen severity."
+author: "Nivoryn"
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  path:
+    description: "Directory to scan."
+    required: false
+    default: "."
+  fail-on:
+    description: "Exit with code 1 if a finding at or above this severity exists (critical, high, medium, low). Leave empty to never fail the build."
+    required: false
+    default: "high"
+  format:
+    description: "Output format (terminal, json, html, pdf)."
+    required: false
+    default: "terminal"
+  output:
+    description: "Write the report to this file instead of stdout."
+    required: false
+    default: ""
+  include-user-config:
+    description: "Also scan user-level configuration (Claude Code, Claude Desktop, Cursor) on the runner."
+    required: false
+    default: "false"
+  version:
+    description: "nivoryn npm version or dist-tag to run via npx."
+    required: false
+    default: "latest"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - name: Run nivoryn scan
+      shell: bash
+      run: |
+        set -e
+        args=(scan --path "${{ inputs.path }}" --format "${{ inputs.format }}")
+        if [ -n "${{ inputs.fail-on }}" ]; then
+          args+=(--fail-on "${{ inputs.fail-on }}")
+        fi
+        if [ -n "${{ inputs.output }}" ]; then
+          args+=(--output "${{ inputs.output }}")
+        fi
+        if [ "${{ inputs.include-user-config }}" = "true" ]; then
+          args+=(--include-user-config)
+        fi
+        npx --yes "nivoryn@${{ inputs.version }}" "${args[@]}"

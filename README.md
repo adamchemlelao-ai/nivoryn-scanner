@@ -88,6 +88,20 @@ This is a **static configuration review**, not a security test or a certificatio
 - It does not see network egress controls enforced outside the configuration (proxies, firewalls, sandboxes).
 - A clean result means none of the specific patterns this scanner checks were found in the files it could read — it is not a statement that the agent is secure. Every report lists exactly what was and was not checked under "Scope" / "Not checked".
 
+## Use as a GitHub Action
+
+```yaml
+- uses: actions/checkout@v4
+- uses: nivoryn/nivoryn-scanner@main # pin to a release tag once one exists
+  with:
+    path: . # directory to scan, default "."
+    fail-on: high # critical | high | medium | low, default "high"; empty = never fail the build
+    format: terminal # terminal | json | html | pdf, default "terminal"
+```
+
+Runs `npx nivoryn@latest scan` under the hood with the inputs above, so a workflow's own `checkout`
+step must run first. See `action.yml` for every input.
+
 ## Development
 
 This is a small pnpm workspace with four packages, each reflecting a real module boundary:
