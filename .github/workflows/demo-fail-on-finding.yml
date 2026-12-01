@@ -1,0 +1,27 @@
+name: "Demo: scan a risky project (expected to fail)"
+
+# Manual only, never on push -- this is a deliberate demo of the Action catching a real
+# issue, not part of this repo's own CI. Run it from the Actions tab whenever a fresh
+# screenshot is needed; it is SUPPOSED to end red.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the local CLI (demo repo has no published package yet)
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm --filter nivoryn run build
+          mkdir -p /tmp/nivoryn-bin
+          printf '#!/bin/sh\nexec node %s/packages/scanner/dist/cli.js "$@"\n' "$PWD" > /tmp/nivoryn-bin/nivoryn
+          chmod +x /tmp/nivoryn-bin/nivoryn
+          echo "/tmp/nivoryn-bin" >> "$GITHUB_PATH"
+      - name: nivoryn scan (same check the Action runs, against the bundled risky fixture)
+        run: nivoryn scan --path tests/fixtures/projects/risky-agency-project --fail-on high
