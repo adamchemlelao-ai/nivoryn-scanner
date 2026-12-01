@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "local": {
+      "type": "http",
+      "url": "http://localhost:3333/mcp"
+    }
+  }
+}

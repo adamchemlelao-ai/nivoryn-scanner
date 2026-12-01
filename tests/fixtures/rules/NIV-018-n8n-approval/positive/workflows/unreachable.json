@@ -1,0 +1,89 @@
+{
+ "name": "Orphan approval",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "x",
+    "authentication": "headerAuth"
+   },
+   "id": "n0",
+   "name": "Incoming request",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "n1",
+   "name": "Write post",
+   "type": "@n8n/n8n-nodes-langchain.openAi",
+   "typeVersion": 1,
+   "position": [
+    200,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "post",
+    "text": "x"
+   },
+   "id": "n2",
+   "name": "Publish",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 1,
+   "position": [
+    400,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "sendAndWait",
+    "sendTo": "owner@example.com",
+    "message": "Approve?",
+    "approvalOptions": {
+     "values": {
+      "approvalType": "double"
+     }
+    }
+   },
+   "id": "n3",
+   "name": "Orphan approval",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 1,
+   "position": [
+    600,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Incoming request": {
+   "main": [
+    [
+     {
+      "node": "Write post",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write post": {
+   "main": [
+    [
+     {
+      "node": "Publish",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

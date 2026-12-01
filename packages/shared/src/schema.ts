@@ -1,0 +1,100 @@
+import { z } from "zod";
+import { SEVERITIES } from "./types";
+
+/** Zod schemas used to validate reports and review annotations loaded from disk or uploaded. */
+
+const severity = z.enum(SEVERITIES);
+const verification = z.enum([
+  "automated",
+  "manually_verified",
+  "false_positive",
+  "unverified_recommendation",
+]);
+
+export const evidenceSchema = z.object({
+  file: z.string(),
+  pointer: z.string().optional(),
+  line: z.number().int().positive().optional(),
+  snippet: z.string(),
+});
+
+export const findingSchema = z.object({
+  id: z.string(),
+  ruleId: z.string(),
+  ruleName: z.string(),
+  severity,
+  title: z.string(),
+  description: z.string(),
+  risk: z.string(),
+  remediation: z.string(),
+  confidence: z.enum(["high", "medium", "low"]),
+  method: z.enum(["static", "heuristic", "manual_review"]),
+  evidence: z.array(evidenceSchema),
+  verification,
+  reviewerNote: z.string().optional(),
+  server: z.string().optional(),
+});
+
+export const scanResultSchema = z.object({
+  schemaVersion: z.string(),
+  tool: z.object({ name: z.literal("nivoryn"), version: z.string() }),
+  assessmentId: z.string(),
+  createdAt: z.string(),
+  project: z.object({ name: z.string(), root: z.string() }),
+  scope: z.object({ includeUserConfig: z.boolean(), supportedSources: z.array(z.string()) }),
+  complete: z.boolean(),
+  sources: z.array(
+    z.object({
+      displayPath: z.string(),
+      kind: z.string(),
+      label: z.string(),
+      scope: z.enum(["project", "user"]),
+      status: z.enum(["parsed", "parse_error", "unreadable", "skipped"]),
+      detail: z.string().optional(),
+    }),
+  ),
+  findings: z.array(findingSchema),
+  coverage: z.array(
+    z.object({
+      ruleId: z.string(),
+      ruleName: z.string(),
+      status: z.enum(["evaluated", "not_applicable"]),
+      sourcesEvaluated: z.number(),
+      findings: z.number(),
+    }),
+  ),
+  summary: z.object({
+    counts: z.record(severity, z.number()),
+    total: z.number(),
+    highestSeverity: severity.nullable(),
+  }),
+  notChecked: z.array(z.string()),
+  limitations: z.array(z.string()),
+});
+
+export const reviewAnnotationsSchema = z.object({
+  reviewer: z.string().max(200).optional(),
+  clientName: z.string().max(200).optional(),
+  workflowName: z.string().max(200).optional(),
+  executiveSummary: z.string().max(5000).optional(),
+  retest: z
+    .object({
+      status: z.enum(["not_requested", "requested", "completed"]),
+      date: z.string().optional(),
+      notes: z.string().max(2000).optional(),
+    })
+    .optional(),
+  findings: z
+    .record(
+      z.string(),
+      z.object({
+        verification: verification.optional(),
+        severity: severity.optional(),
+        note: z.string().max(4000).optional(),
+      }),
+    )
+    .optional(),
+  additionalRecommendations: z
+    .array(z.object({ title: z.string().max(200), detail: z.string().max(4000) }))
+    .optional(),
+});

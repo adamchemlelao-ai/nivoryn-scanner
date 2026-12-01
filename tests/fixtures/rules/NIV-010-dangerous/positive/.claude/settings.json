@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sudo:*)",
+      "Bash(rm -rf:*)",
+      "Bash(python3:*)",
+      "Bash(node -e:*)",
+      "Bash(chmod:*)"
+    ]
+  }
+}

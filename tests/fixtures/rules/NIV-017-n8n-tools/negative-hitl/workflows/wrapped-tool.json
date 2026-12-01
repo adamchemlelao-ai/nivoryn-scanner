@@ -1,0 +1,96 @@
+{
+ "name": "Agent with wrapped tool",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "x",
+    "authentication": "headerAuth"
+   },
+   "id": "n0",
+   "name": "Incoming request",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "n1",
+   "name": "Assistant",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 1,
+   "position": [
+    200,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "approvalOptions": {
+     "values": {
+      "approvalType": "double"
+     }
+    }
+   },
+   "id": "n2",
+   "name": "Human review",
+   "type": "n8n-nodes-base.telegramHitlTool",
+   "typeVersion": 1,
+   "position": [
+    400,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "sendMessage"
+   },
+   "id": "n3",
+   "name": "Send message",
+   "type": "n8n-nodes-base.telegramTool",
+   "typeVersion": 1,
+   "position": [
+    600,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Incoming request": {
+   "main": [
+    [
+     {
+      "node": "Assistant",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Human review": {
+   "ai_tool": [
+    [
+     {
+      "node": "Assistant",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Send message": {
+   "ai_tool": [
+    [
+     {
+      "node": "Human review",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

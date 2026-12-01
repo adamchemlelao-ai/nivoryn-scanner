@@ -1,0 +1,99 @@
+{
+  "name": "Template with auth-mode settings and documentation placeholders",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Call API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.example.com/v1/items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "nodeCredentialType": "openAiApi",
+        "jsonHeaders": "{\n  \"Authorization\": \"Bearer YOUR_TOKEN_HERE\"\n}"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Format",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Replace with your key\nconst headers = { Authorization: 'Bearer YOUR_TOKEN_HERE' };\nconst openai = 'sk-YOUR_OPENAI_API_KEY_xxxxxxxxxxxx';\nreturn items;"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "content": "## Setup\nAdd header `Authorization: Bearer YOUR_API_KEY_HERE` in the credential."
+      }
+    },
+    {
+      "id": "4",
+      "name": "Header placeholders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.example.com",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <your-api-key>"
+            },
+            {
+              "name": "x-api-key",
+              "value": "\"your_api_key\""
+            },
+            {
+              "name": "x-rapidapi-key",
+              "value": "RAPIDAPI_KEY_VALUE"
+            },
+            {
+              "name": "Authorization",
+              "value": "Key api_key"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer [token]"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Call API": {
+      "main": [
+        [
+          {
+            "node": "Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

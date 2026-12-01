@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/build.mjs)",
+      "Bash(python3 scripts/report.py)",
+      "Bash(rm -rf dist)"
+    ]
+  }
+}

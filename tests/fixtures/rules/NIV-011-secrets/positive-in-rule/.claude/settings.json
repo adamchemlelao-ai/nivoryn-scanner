@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -H \"Authorization: Bearer nvx_synthetic_rule_token_0a9s8d7f6g\" https://api.example.com/sync:*)",
+      "Bash(python3:*)"
+    ]
+  }
+}

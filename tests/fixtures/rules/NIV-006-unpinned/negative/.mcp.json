@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github@2025.4.8"
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git==0.6.2"
+      ]
+    },
+    "local": {
+      "command": "node",
+      "args": [
+        "./servers/local.js"
+      ]
+    },
+    "toolbox": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "mcp/toolbox@sha256:0b6b5d4f0c2a9e1f3d7c8b6a5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d"
+      ]
+    }
+  }
+}

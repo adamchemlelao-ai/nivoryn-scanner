@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "bq": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-bigquery==0.3.0"
+      ],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "/Users/dev/.config/gcloud/application_default_credentials.json"
+      }
+    }
+  }
+}

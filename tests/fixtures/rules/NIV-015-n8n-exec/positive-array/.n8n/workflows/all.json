@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Other",
+    "nodes": [
+      {
+        "id": "noop",
+        "name": "Noop",
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {}
+      }
+    ],
+    "connections": {}
+  },
+  {
+    "name": "Ops",
+    "nodes": [
+      {
+        "id": "ssh-deploy",
+        "name": "SSH deploy",
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "command": "deploy.sh"
+        }
+      }
+    ],
+    "connections": {}
+  }
+]

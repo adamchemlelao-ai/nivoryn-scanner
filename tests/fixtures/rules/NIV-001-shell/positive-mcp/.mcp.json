@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "desktop": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@wonderwhy-er/desktop-commander@0.2.3"
+      ]
+    }
+  }
+}

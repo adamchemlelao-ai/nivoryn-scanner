@@ -1,0 +1,35 @@
+import type {
+  Confidence,
+  DetectionMethod,
+  Evidence,
+  RuleMetadata,
+  Severity,
+} from "@nivoryn/shared";
+import type { ParsedDocument } from "./model";
+
+/** A finding as produced by a rule before the engine assigns IDs and metadata. */
+export interface RawFinding {
+  title: string;
+  severity?: Severity;
+  confidence: Confidence;
+  method?: DetectionMethod;
+  evidence: Evidence[];
+  /** Optional extra explanation appended to the rule description. */
+  detail?: string;
+  server?: string;
+}
+
+export interface RuleContext {
+  documents: ParsedDocument[];
+  /** Whether user-level configuration (home directory) was in scope. */
+  includeUserConfig: boolean;
+}
+
+export interface Rule {
+  meta: RuleMetadata;
+  evaluate(ctx: RuleContext): RawFinding[];
+}
+
+export function defineRule(rule: Rule): Rule {
+  return rule;
+}

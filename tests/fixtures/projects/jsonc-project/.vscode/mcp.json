@@ -1,0 +1,6 @@
+{
+  // VS Code allows comments
+  "servers": {
+    "fetch": { "command": "npx", "args": ["-y", "@example/fetch-mcp"], },
+  },
+}

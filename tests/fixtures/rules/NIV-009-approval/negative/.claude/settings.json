@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(kubectl get:*)",
+      "Bash(terraform plan:*)",
+      "mcp__github__get_issue"
+    ],
+    "ask": [
+      "Bash(git push:*)"
+    ]
+  }
+}

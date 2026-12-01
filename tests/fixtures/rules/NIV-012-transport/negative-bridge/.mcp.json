@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "crm": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.1.29",
+        "https://crm-mcp.client.example/mcp"
+      ]
+    }
+  }
+}

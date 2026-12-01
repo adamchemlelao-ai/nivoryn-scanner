@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git push:*)",
+      "Bash(npm publish:*)",
+      "Bash(kubectl apply:*)",
+      "mcp__stripe__create_refund"
+    ]
+  }
+}

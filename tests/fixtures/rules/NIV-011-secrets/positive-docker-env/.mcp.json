@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "gh": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN=ghp_EXAMPLEexampleEXAMPLEexample11111111",
+        "ghcr.io/github/github-mcp-server:v0.9.0"
+      ]
+    }
+  }
+}

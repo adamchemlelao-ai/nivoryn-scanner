@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "docker": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "./data:/data:ro",
+        "mcp/toolbox:1.4.0"
+      ]
+    },
+    "direct": {
+      "command": "/opt/tools/server",
+      "args": [
+        "--stdio"
+      ]
+    }
+  }
+}

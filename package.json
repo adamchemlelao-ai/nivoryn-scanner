@@ -1,0 +1,24 @@
+{
+  "name": "nivoryn-scanner-oss",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NIVORYN scanner (open-source) — local-first security scanner for AI agent configurations. Every AI action must earn permission.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "build:cli": "pnpm --filter nivoryn run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r run typecheck",
+    "scan:example": "pnpm build:cli && node packages/scanner/dist/cli.js scan --path tests/fixtures/projects/risky-agency-project"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

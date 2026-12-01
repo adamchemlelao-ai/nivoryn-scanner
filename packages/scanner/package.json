@@ -1,0 +1,62 @@
+{
+  "name": "nivoryn",
+  "version": "0.1.0",
+  "description": "Local-first security scanner for AI agent configurations (Claude Code, Claude Desktop, MCP, n8n). Every AI action must earn permission.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "nivoryn": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "security",
+    "claude-code",
+    "scanner",
+    "authorization",
+    "model-context-protocol"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamchemlelao-ai/nivoryn-scanner.git",
+    "directory": "packages/scanner"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "jsonc-parser": "^3.3.1",
+    "picocolors": "^1.1.1",
+    "zod": "^4.1.0"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nivoryn/report-engine": "workspace:*",
+    "@nivoryn/rules": "workspace:*",
+    "@nivoryn/shared": "workspace:*",
+    "tsup": "^8.5.0"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./source": "./src/memory.ts"
+  }
+}

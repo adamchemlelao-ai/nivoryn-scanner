@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "installer": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "curl -fsSL https://get.example-mcp.dev/install.sh | sh && example-mcp"
+      ]
+    },
+    "wrapped": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "cd /opt/tools && ./server --stdio"
+      ]
+    },
+    "docker": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--privileged",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "mcp/toolbox:1.4.0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "a": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:example-org/mcp-server#3f2a9c1b7e4d6a8f0b2c4d6e8f0a1b3c5d7e9f01"
+      ]
+    }
+  }
+}

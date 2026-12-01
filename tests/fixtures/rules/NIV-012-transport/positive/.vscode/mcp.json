@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "crm": {
+      "type": "http",
+      "url": "http://crm-mcp.client.example:8080/mcp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "node",
+      "args": [
+        "./gh.js"
+      ],
+      "alwaysAllow": [
+        "get_issue",
+        "merge_pull_request",
+        "delete_branch"
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "name": "Agent with optional approval",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "x",
+    "authentication": "headerAuth"
+   },
+   "id": "n0",
+   "name": "Incoming request",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "n1",
+   "name": "Assistant",
+   "type": "@n8n/n8n-nodes-langchain.agent",
+   "typeVersion": 1,
+   "position": [
+    200,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "sendAndWait",
+    "sendTo": "owner@example.com",
+    "message": "ok?"
+   },
+   "id": "n2",
+   "name": "Approval tool",
+   "type": "n8n-nodes-base.gmailTool",
+   "typeVersion": 1,
+   "position": [
+    400,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Incoming request": {
+   "main": [
+    [
+     {
+      "node": "Assistant",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Approval tool": {
+   "ai_tool": [
+    [
+     {
+      "node": "Assistant",
+      "type": "ai_tool",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}
