@@ -102,6 +102,21 @@ This is a **static configuration review**, not a security test or a certificatio
 Runs `npx nivoryn@latest scan` under the hood with the inputs above, so a workflow's own `checkout`
 step must run first. See `action.yml` for every input.
 
+## Use as a pre-commit hook
+
+Catch a literal credential or an unpinned package before it's ever committed, not after it's public.
+Add to `.git/hooks/pre-commit` (or wire it into the [pre-commit](https://pre-commit.com) framework
+as a local hook) in a repo that has an MCP config or n8n workflows checked in:
+
+```bash
+#!/bin/sh
+npx nivoryn@latest scan --path . --fail-on high
+```
+
+A non-zero exit blocks the commit. Use `--path <dir>`, not `--file`, to scan a config in place — `--file`
+is for pointing at *extra* files outside the scanned directory (e.g. an n8n export living elsewhere),
+not an alternate way to target a single MCP config.
+
 ## Development
 
 This is a small pnpm workspace with four packages, each reflecting a real module boundary:
