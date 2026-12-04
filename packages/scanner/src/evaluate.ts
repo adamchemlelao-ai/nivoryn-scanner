@@ -72,13 +72,18 @@ function parseSource(entry: SourceText): ReturnType<typeof parseJsonDocument> | 
   if (entry.source.kind === "n8n-workflow") {
     if (outcome.ok && isN8nWorkflowData(outcome.doc.data)) return outcome;
     if (entry.probe) return "drop";
-    return outcome.ok
-      ? {
-          ok: false,
-          detail:
-            "Not a recognised n8n workflow export (no nodes array). The file was not evaluated.",
-        }
-      : outcome;
+    if (outcome.ok) {
+      const data = outcome.doc.data;
+      const looksLikeMcpConfig =
+        typeof data === "object" && data !== null && "mcpServers" in data;
+      return {
+        ok: false,
+        detail: looksLikeMcpConfig
+          ? "Not a recognised n8n workflow export (no nodes array). This looks like an MCP config instead -- scan it with --path <dir> (pointed at its folder), not --file, which only evaluates n8n exports. The file was not evaluated."
+          : "Not a recognised n8n workflow export (no nodes array). The file was not evaluated.",
+      };
+    }
+    return outcome;
   }
   return outcome;
 }
