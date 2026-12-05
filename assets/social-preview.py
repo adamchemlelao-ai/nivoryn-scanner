@@ -39,7 +39,7 @@ d.text((tx + 28, ty + 55), "$ npx nivoryn scan", font=f(26, "mono"), fill=FG)
 d.text((tx + 28, ty + 95), "HIGH  MCP server runs unpinned package (npx -y)", font=f(18, "mono"), fill=DANGER)
 d.text((tx + 28, ty + 122), "Apache-2.0 · 0 vulnerabilities (Snyk)", font=f(18, "mono"), fill=GREEN)
 
-d.text((80, 600), "github.com/adamchemlelao-ai/nivoryn-scanner", font=f(22, "mono"), fill=MUTED)
+d.text((80, 600), "github.com/nivoryn/nivoryn-scanner", font=f(22, "mono"), fill=MUTED)
 
 im.save("/home/user/nivoryn-scanner-oss/assets/social-preview.png")
 print("saved", im.size)

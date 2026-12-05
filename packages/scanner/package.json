@@ -27,7 +27,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adamchemlelao-ai/nivoryn-scanner.git",
+    "url": "git+https://github.com/nivoryn/nivoryn-scanner.git",
     "directory": "packages/scanner"
   },
   "scripts": {
